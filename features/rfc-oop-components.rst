@@ -14,13 +14,13 @@ Guide-level explanation
 Components declarations
 -----------------------
 
-A record and tagged record type can now have 2 declarative regions where fields
+A record and tagged record type can now have 2 declarative regions where components
 can be declared:
 
 - the package public view
 - the package private view
 
-A public view that allows for additional fields to be declared is denoted by
+A public view that allows for additional components to be declared is denoted by
 `with private` after its declaration. The private view of a record type can
 then be split between its own public and private sections:
 
@@ -32,12 +32,12 @@ For example:
       type R is record
          Pub : Integer;
        end record
-       with private; -- There are more fields in the private view
+       with private; -- There are more components in the private view
 
        type T is tagged record
           Pub : Integer;
        end record
-       with private; -- There are more fields in the private view
+       with private; -- There are more components in the private view
 
    private
 
@@ -50,7 +50,7 @@ For example:
        end record;
    end P;
 
-Visibilty rules of these fields are following the usual package-visibilty rules.
+Visibilty rules of these components are following the usual package-visibilty rules.
 
 It is possible to declare empty public or private views either with an empty `record end record` section, or the shorthands `null record` syntax.
 
