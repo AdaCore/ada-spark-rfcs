@@ -20,8 +20,7 @@ improvements.
 It is recommended to consult the following resources for the current
 definition of Ada and SPARK languages before submitting a proposal for a language change:
 
-- The current [Ada Reference Manual (Ada 2012)](http://www.ada-auth.org/standards/rm12_w_tc1/html/RM-TOC.html)
-- Draft [Ada Reference Manual for next version (Ada 202X)](http://www.ada-auth.org/standards/2xrm/html/RM-TTL.html)
+- The current [Ada Reference Manual (Ada 2022)]([http://www.ada-auth.org/standards/rm12_w_tc1/html/RM-TOC.html](https://docs.adacore.com/live/wave/arm22/html/arm22/arm22.html))
 - The current [SPARK Reference Manual](http://docs.adacore.com/spark2014-docs/html/lrm/)
 
 There is no guarantee that changes discussed and eventually prototyped &
