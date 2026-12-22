@@ -345,9 +345,9 @@ introduce backward-incompatible changes in the pedantic Flare version.
 
 [Range Integer Types](https://github.com/AdaCore/ada-spark-rfcs/blob/master/features/rfc-range-integer-types.rst)
 
-In Flare, `Unsigned_Base_Range` defaults to `True` for every range integer type
-whose declared lower bound is zero or greater and whose `Size` is explicitly
-specified.
+In pedantic Flare, `Unsigned_Base_Range` defaults to `True` for every range
+integer type whose declared lower bound is zero or greater and whose `Size` is
+explicitly specified.
 
 [String Interpolation](https://github.com/AdaCore/ada-spark-rfcs/blob/master/features/rfc-string-interpolation.md)
 
