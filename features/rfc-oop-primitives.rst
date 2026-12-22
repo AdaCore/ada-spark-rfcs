@@ -97,9 +97,14 @@ Class primitives are always called via prefix notation. Subprograms declared
 outside of the type scope that take an instance of the type as an argument are
 not primitives, even when declared in the same declarative scope as the type.
 
-Scoped primitives can be referred to with their fully qualified notation (for
-example, when using access to subprograms or renamings), for example here as
-``P.R.Prim``.
+A primitive of a class record cannot be declared or completed by a subprogram
+renaming declaration. This avoids subtle questions about how renaming interacts
+with overriding. When a second primitive name is needed, declare a wrapper
+subprogram whose body calls the original primitive.
+
+Outside the class record, a renaming declaration can refer to a scoped
+primitive by its fully qualified name, such as ``P.R.Prim``. The same notation
+can be used when taking access to a primitive.
 
 Overriding and extensions
 -------------------------
@@ -194,8 +199,8 @@ Operators can be declared as primitives:
 
 Note that here both parameters (and, for ``"+"``, the result) are controlling,
 so they all change to the current class type when overriding. A parameter or
-result that should instead keep its subtype across overridings would be marked
-with ``'Fixed``.
+result that should instead keep its subtype across overridings would be listed
+in the ``Pinned`` aspect of the subprogram.
 
 Inheritance from regular tagged types
 -------------------------------------
@@ -207,7 +212,7 @@ should:
 
 - Only have primitives that follow the ``First_Controlling_Parameter`` rules,
   i.e. whose first parameter is controlling (additional controlling parameters,
-  a controlling result, and ``'Fixed`` parameters or results are all allowed)
+  a controlling result, and ``Pinned`` parameters or results are all allowed)
 - Have no access discriminants
 
 Class-wide types and the ``'Class`` attribute
