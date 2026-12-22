@@ -97,9 +97,14 @@ Class primitives are always called via prefix notation. Subprograms declared
 outside of the type scope that take an instance of the type as an argument are
 not primitives, even when declared in the same declarative scope as the type.
 
-Scoped primitives can be referred to with their fully qualified notation (for
-example, when using access to subprograms or renamings), for example here as
-``P.R.Prim``.
+A primitive of a class record cannot be declared or completed by a subprogram
+renaming declaration. This avoids subtle questions about how renaming interacts
+with overriding. When a second primitive name is needed, declare a wrapper
+subprogram whose body calls the original primitive.
+
+Outside the class record, a renaming declaration can refer to a scoped
+primitive by its fully qualified name, such as ``P.R.Prim``. The same notation
+can be used when taking access to a primitive.
 
 Overriding and extensions
 -------------------------
