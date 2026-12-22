@@ -25,6 +25,13 @@ differences:
 - Primitives must be declared within the scope of the type; subprograms
   declared outside that scope are not primitives.
 
+A root class type that declares no components or primitives can be written
+using the ``class null record`` form.
+
+.. code-block:: ada
+
+   type Bla is class null record;
+
 Because primitives are declared inside the type, their bodies must also be
 provided inside the type. This motivates a new body section for the type,
 placed within the enclosing package body. The example below illustrates the
